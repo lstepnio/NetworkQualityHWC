@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "2026-05-06.1",
+  "tests": {
+    "download": { "parallel": 8 },
+    "upload":   { "parallel": 16 },
+    "playback": {
+      "manifestUrl": "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd",
+      "durationSec": 20
+    }
+  },
+  "tiers": [
+    { "id": "sd",      "displayName": "SD",      "minDownloadMbps": 5,  "minUploadMbps": 1, "maxLatencyMs": 200, "maxJitterMs": 50, "minPlaybackHeight": 480,  "minPlaybackBitrateKbps": 1500 },
+    { "id": "hd",      "displayName": "HD",      "minDownloadMbps": 12, "minUploadMbps": 3, "maxLatencyMs": 120, "maxJitterMs": 30, "minPlaybackHeight": 1080, "minPlaybackBitrateKbps": 4000 },
+    { "id": "uhd",     "displayName": "4K",      "minDownloadMbps": 40, "minUploadMbps": 5, "maxLatencyMs": 80,  "maxJitterMs": 20, "minPlaybackHeight": 2160, "minPlaybackBitrateKbps": 16000 },
+    { "id": "uhd_hdr", "displayName": "4K HDR",  "minDownloadMbps": 55, "minUploadMbps": 5, "maxLatencyMs": 50,  "maxJitterMs": 15, "minPlaybackHeight": 2160, "minPlaybackBitrateKbps": 25000, "requiresHdr": true }
+  ],
+  "uploadResults": { "enabled": false, "endpoint": null },
+  "wifiLinkQuality": {
+    "excellentRssiMin": -55,
+    "strongRssiMin": -65,
+    "goodRssiMin": -75,
+    "rateAdaptationDegradedThreshold": 0.5
+  },
+  "healthAssessment": {
+    "excellentMin": 80,
+    "strongMin": 55,
+    "goodMin": 30,
+    "topTierStretchUpFactor": 1.5,
+    "topTierStretchDownFactor": 0.66
+  }
+}

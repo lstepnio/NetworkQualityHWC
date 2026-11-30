@@ -27,18 +27,30 @@ diagnostics/           ← Device, network, Wi-Fi, capability collection.
                          No new permissions beyond what the manifest declares.
 ui/                    ← Compose for TV.
 data/                  ← Room history (local-only; future: results POST).
-contract/              ← Submodule. The OpenAPI 3.1 spec + narrative both
-                         this app and the backend agree on. Pinned to a
-                         tag; bump deliberately. See contract/SPEC.md.
+backend/               Go API server (run Go commands from backend/).
+dashboard/             SvelteKit admin UI (run pnpm commands from dashboard/).
+contract/              Shared OpenAPI spec, narrative and fixtures, tracked here.
 ```
-
-When cloning, pull the contract submodule too:
 
 ```bash
-git clone --recurse-submodules https://github.com/lstepnio/NetworkQualityHWC.git
-# or, if you already cloned without --recurse-submodules:
-git submodule update --init --recursive
+git clone https://github.com/lstepnio/NetworkQualityHWC.git
 ```
+
+No submodules are required. Both consumers share `contract/`;
+`backend/contract` is a relative symlink to it.
+
+## Backend and dashboard
+
+```bash
+(cd backend && go build ./... && go vet ./...)
+(cd dashboard && pnpm install --frozen-lockfile && pnpm check && pnpm build)
+```
+
+See [backend setup](backend/README.md), [dashboard setup](dashboard/README.md)
+and [migration details](docs/repository-consolidation.md).
+Backend releases use `backend/vX.Y.Z` tags and publish
+`ghcr.io/lstepnio/networkqualityhwc-backend:X.Y.Z`. Existing Android `v*`
+tags, releases, signing secrets and APK URLs keep their names.
 
 ## Building locally
 
@@ -108,20 +120,7 @@ Actions versions. See `.github/dependabot.yml`.
 
 ## Backend contract
 
-The backend that consumes results lives in a separate project. The schema
-both ends agree on is checked into the
-[`fisiontv-cert-contract`](https://github.com/lstepnio/fisiontv-cert-contract)
-repo and pulled into this project as a git submodule at `contract/`. The
-OpenAPI source of truth is `contract/openapi.yaml`; the human-readable
-narrative is `contract/SPEC.md`.
-
-Bumping the contract version:
-
-```bash
-cd contract
-git fetch
-git checkout v1.1.0  # the new tag
-cd ..
-git add contract
-git commit -m "chore: bump contract to v1.1.0"
-```
+Edit `contract/openapi.yaml`, `contract/SPEC.md`, fixtures and changelog in
+the same PR as consumer changes. The shared directory replaces separate
+submodule pins. CI lints and bundles the spec and parses fixture JSON.
+Historical contract tags are retained as `contract/vX.Y.Z`.

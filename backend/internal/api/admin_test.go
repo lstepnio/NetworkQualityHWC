@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/api"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/pii"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/store"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/api"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/pii"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/store"
 )
 
 func newAdminEnv(t *testing.T) (*certEnv, func()) {

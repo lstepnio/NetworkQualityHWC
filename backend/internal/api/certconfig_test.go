@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/api"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/store"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/api"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/store"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/testcontainers/testcontainers-go"

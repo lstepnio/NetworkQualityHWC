@@ -12,8 +12,8 @@ import (
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/pii"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/store"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/pii"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/store"
 )
 
 var uuidRe = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)

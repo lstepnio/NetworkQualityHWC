@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/auth"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/auth"
 )
 
 const maxRequestBody = 256 << 10 // 256 KB; matches contract cap on POST /v1/certifications

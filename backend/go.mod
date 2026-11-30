@@ -1,4 +1,4 @@
-module github.com/lstepnio/NetworkQualityHWCBackend
+module github.com/lstepnio/NetworkQualityHWC/backend
 
 go 1.25.0
 

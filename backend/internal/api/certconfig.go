@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/store"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/store"
 )
 
 // minSchemaVersion is the lowest X-Schema-Version this server still serves.

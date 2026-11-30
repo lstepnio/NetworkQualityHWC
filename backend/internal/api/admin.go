@@ -13,7 +13,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgconn"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/store"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/store"
 )
 
 var sha256Re = regexp.MustCompile(`^[0-9a-f]{64}$`)

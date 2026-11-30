@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/auth"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/auth"
 )
 
 // echoBodyHandler reads the request body and writes it back as the response.

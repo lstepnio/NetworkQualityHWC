@@ -3,7 +3,7 @@
 The API contract between the FisionTV+ Network Certifier Android app and
 the backend that ingests its results. **Source of truth** for both
 projects: any payload-shape change goes here first, then propagates to the
-client and server via submodule bumps.
+client and server in the same pull request.
 
 ## Files
 
@@ -27,19 +27,9 @@ Tagged with [SemVer](https://semver.org):
 - **PATCH** — wording / clarifications / fixture updates without payload
   changes.
 
-Both consumer projects pin to a tag via git submodule:
-
-```bash
-git submodule add https://github.com/lstepnio/fisiontv-cert-contract.git contract
-cd contract && git checkout v1.0.0
-```
-
-Bump the pin by editing the submodule pointer:
-
-```bash
-cd contract && git fetch && git checkout v1.1.0 && cd ..
-git add contract && git commit -m "chore: bump contract to v1.1.0"
-```
+The shared `contract/` directory is tracked in NetworkQualityHWC.
+Edit it alongside client and server changes. Historical releases are
+available as `contract/vX.Y.Z` tags; no submodule checkout is needed.
 
 ## Validating the spec
 
@@ -54,7 +44,8 @@ npx --yes ajv-cli validate \
   --spec=draft2020 --strict=false
 ```
 
-CI (`.github/workflows/validate.yml`) runs both on every PR.
+CI (`../.github/workflows/contract-validate.yml`) lints and bundles the spec
+and validates that every fixture parses as JSON on every PR.
 
 ## Generating clients
 

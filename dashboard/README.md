@@ -30,7 +30,7 @@ token); never talks to Postgres directly.
 ## Run locally
 
 ```bash
-# 1. The backend must be running (in NetworkQualityHWCBackend):
+# 1. The backend must be running (from ../backend):
 make dev
 
 # 2. Then here:

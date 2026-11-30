@@ -4,8 +4,8 @@ Backend for the **FisionTV+ Network Certifier** Android client
 ([NetworkQualityHWC](https://github.com/lstepnio/NetworkQualityHWC)).
 
 The OpenAPI contract lives in
-[fisiontv-cert-contract](https://github.com/lstepnio/fisiontv-cert-contract)
-and is consumed here as the `contract/` git submodule, pinned to `v1.0.0`.
+[shared contract](../contract), tracked in this repository.
+`backend/contract` links to `../contract`.
 
 ## Endpoints
 
@@ -78,7 +78,7 @@ the canonical, PII-redacted form of the stored payload.
 
 ```bash
 git clone --recursive <this repo>
-cd NetworkQualityHWCBackend
+cd NetworkQualityHWC/backend
 make dev          # docker compose: Postgres + server with auto-migrate + seed
 make curl-config  # smoke-test GET /v1/cert-config
 ```
@@ -110,7 +110,7 @@ internal/config/        env-var loader
 db/migrations/          golang-migrate .sql files
 db/seed/                dev seed JSON (lab-targeted, kill-switch on)
 db/templates/           reproducible cert_config templates for ops install
-contract/               git submodule → fisiontv-cert-contract @ v1.0.0
+contract/               symlink to ../contract
 deploy/Dockerfile       multi-stage build, distroless runtime
 docker-compose.yml      local Postgres + server
 docs/DEPLOY.md          operator runbook for first-boot + roll-forward

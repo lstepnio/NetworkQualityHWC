@@ -16,9 +16,9 @@ import (
 	"testing"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/api"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/pii"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/store"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/api"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/pii"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/store"
 )
 
 const (

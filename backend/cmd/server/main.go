@@ -10,10 +10,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/api"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/config"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/pii"
-	"github.com/lstepnio/NetworkQualityHWCBackend/internal/store"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/api"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/config"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/pii"
+	"github.com/lstepnio/NetworkQualityHWC/backend/internal/store"
 )
 
 func main() {

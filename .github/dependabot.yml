@@ -15,3 +15,13 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+
+  - package-ecosystem: gomod
+    directory: "/backend"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: "/dashboard"
+    schedule:
+      interval: weekly

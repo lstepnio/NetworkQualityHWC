@@ -1,3 +1,13 @@
+## Repository consolidation (current layout)
+
+All components now live in NetworkQualityHWC. Android stays at the root;
+Go commands run in `backend/`, pnpm commands in `dashboard/`.
+The API contract is tracked in root `contract/`, with `backend/contract`
+linking to it. No submodule pins or sibling repositories are required.
+Use root `.github/workflows/`; backend release tags are `backend/vX.Y.Z`.
+The older multi-repository instructions below are historical; this layout
+supersedes their neighbor paths, submodule commands and backend release tags.
+
 # CLAUDE.md — NetworkQualityHWC (Android STB client)
 
 ## Role
